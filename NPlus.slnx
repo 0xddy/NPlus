@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/plugins/">
+    <Project Path="plugins/LoginGuard/NetPress.Plugins.LoginGuard.csproj" />
+    <Project Path="plugins/CloudMedia/NetPress.Plugins.CloudMedia.csproj" />
+    <Project Path="plugins/CloudMedia/Contracts/NetPress.Plugins.CloudMedia.Contracts.csproj" />
+    <Project Path="plugins/Dbo/NetPress.Plugins.Dbo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LoginGuard.Tests/NetPress.Plugins.LoginGuard.Tests.csproj" />
+    <Project Path="tests/CloudMedia.Tests/NetPress.Plugins.CloudMedia.Tests.csproj" />
+    <Project Path="tests/Dbo.Tests/NetPress.Plugins.Dbo.Tests.csproj" />
+  </Folder>
+</Solution>

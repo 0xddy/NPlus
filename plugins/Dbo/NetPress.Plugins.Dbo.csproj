@@ -1,0 +1,157 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>NetPress.Plugins.Dbo</RootNamespace>
+    <AssemblyName>NetPress.Plugins.Dbo</AssemblyName>
+    <PackageId>netpress.dbo</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>NetPress</Authors>
+    <Description>NetPress 原生数据库优化与底层管理工具，支持 SQLite、PostgreSQL、MySQL 8.4+ 的智能清理、引擎维护、表结构与数据 CRUD、全库搜索、SQL 控制台及流式导入导出。</Description>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <IncludeSymbols>false</IncludeSymbols>
+    <NetPressPluginManifest>$(MSBuildProjectDirectory)/plugin.json</NetPressPluginManifest>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);DboIncludePackageFiles</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="NetPress.Sdk">
+      <HintPath>$(NetPressRuntimeDir)/NetPress.Sdk.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NetPress.Sdk.Data">
+      <HintPath>$(NetPressRuntimeDir)/NetPress.Sdk.Data.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>$(NetPressRuntimeDir)/Microsoft.EntityFrameworkCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Abstractions">
+      <HintPath>$(NetPressRuntimeDir)/Microsoft.EntityFrameworkCore.Abstractions.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Relational">
+      <HintPath>$(NetPressRuntimeDir)/Microsoft.EntityFrameworkCore.Relational.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>$(NetPressRuntimeDir)/Microsoft.Data.Sqlite.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MySql.Data">
+      <HintPath>$(NetPressRuntimeDir)/MySql.Data.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Npgsql">
+      <HintPath>$(NetPressRuntimeDir)/Npgsql.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NuGet.Versioning">
+      <HintPath>$(NetPressRuntimeDir)/NuGet.Versioning.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NetPress.Plugins.Dbo.Tests" />
+    <None Include="$(NetPressPluginManifest)" Pack="false" CopyToOutputDirectory="Never" />
+    <Content Include="wwwroot/**" Exclude="wwwroot/**/._*;wwwroot/**/.DS_Store" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="wwwroot/" />
+  </ItemGroup>
+
+  <UsingTask TaskName="DboSyncManifest" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <ManifestPath ParameterType="System.String" Required="true" />
+      <Version ParameterType="System.String" Required="true" />
+      <AssemblyFileName ParameterType="System.String" Required="true" />
+      <OutputPath ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Runtime.Serialization.Json" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Xml" />
+      <Using Namespace="System.Xml.Linq" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+var source = File.ReadAllText(ManifestPath);
+XElement root;
+using (var reader = JsonReaderWriterFactory.CreateJsonReader(Encoding.UTF8.GetBytes(source), XmlDictionaryReaderQuotas.Max))
+{
+    root = XElement.Load(reader);
+}
+var versionEl = root.Element("version");
+if (versionEl != null)
+{
+    versionEl.SetAttributeValue("type", "string");
+    versionEl.Value = Version;
+}
+else
+{
+    root.AddFirst(new XElement("version", new XAttribute("type", "string"), Version));
+}
+var assemblyEl = root.Element("assembly");
+if (assemblyEl != null)
+{
+    assemblyEl.SetAttributeValue("type", "string");
+    assemblyEl.Value = AssemblyFileName;
+}
+else
+{
+    root.Add(new XElement("assembly", new XAttribute("type", "string"), AssemblyFileName));
+}
+string json;
+using (var output = new MemoryStream())
+{
+    using (var writer = JsonReaderWriterFactory.CreateJsonWriter(output, new UTF8Encoding(false), false, true, "  "))
+    {
+        root.Save(writer);
+    }
+    json = Encoding.UTF8.GetString(output.ToArray()) + Environment.NewLine;
+}
+var dir = Path.GetDirectoryName(OutputPath);
+if (!string.IsNullOrEmpty(dir))
+{
+    Directory.CreateDirectory(dir);
+}
+if (!File.Exists(OutputPath) || File.ReadAllText(OutputPath) != json)
+{
+    File.WriteAllText(OutputPath, json, new UTF8Encoding(false));
+}
+]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="DboPrepareManifest" BeforeTargets="AssignTargetPaths;GenerateNuspec">
+    <PropertyGroup>
+      <_DboSyncedManifest>$(IntermediateOutputPath)plugin.json</_DboSyncedManifest>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(NetPressPluginManifest)')" Text="找不到插件清单 $(NetPressPluginManifest)。" />
+    <DboSyncManifest ManifestPath="$(NetPressPluginManifest)" Version="$(PackageVersion)" AssemblyFileName="$(TargetFileName)" OutputPath="$(_DboSyncedManifest)" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(_DboSyncedManifest)" LogicalName="plugin.json" Visible="false" />
+      <FileWrites Include="$(_DboSyncedManifest)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="DboCopyManifestToOutput" AfterTargets="CopyFilesToOutputDirectory" DependsOnTargets="DboPrepareManifest">
+    <Copy SourceFiles="$(_DboSyncedManifest)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <FileWrites Include="$(OutDir)plugin.json" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="DboIncludePackageFiles" DependsOnTargets="ResolveReferences;DboPrepareManifest">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(_DboSyncedManifest)" PackagePath="/" />
+      <TfmSpecificPackageFile Include="$(TargetDir)$(AssemblyName).deps.json" Condition="Exists('$(TargetDir)$(AssemblyName).deps.json')" PackagePath="lib/$(TargetFramework)/" />
+      <TfmSpecificPackageFile Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll'" PackagePath="lib/$(TargetFramework)/" />
+    </ItemGroup>
+  </Target>
+
+</Project>

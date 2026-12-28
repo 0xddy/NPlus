@@ -1,0 +1,444 @@
+/* 页面容器、标签页、KPI 网格、卡片、表单、表格、徽标、提示条、上传区、保存条与对话框均 100% 复用 NetPress 原生 NPUI。 */
+.lg-panels,
+.lg-panel,
+.lg-form,
+.lg-stack {
+  display: grid;
+  gap: var(--npa-sp-4);
+  min-width: 0;
+}
+
+.lg-panel[hidden],
+.lg-admin [hidden] {
+  display: none !important;
+}
+
+.lg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+  min-width: 0;
+}
+
+.lg-row--between {
+  justify-content: space-between;
+}
+
+.lg-head-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+}
+
+.lg-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+  padding: 8px 0;
+}
+
+.lg-admin .np-card__title,
+.lg-admin .np-card__desc {
+  margin: 0;
+}
+
+.lg-admin .np-card__title {
+  flex-wrap: wrap;
+}
+
+/* 概览页可点击 KPI 卡与运行状态表 */
+.lg-kpi-btn {
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--npa-dur-1) var(--npa-ease), background-color var(--npa-dur-1) var(--npa-ease);
+}
+
+.lg-kpi-btn:hover {
+  border-color: var(--npa-accent);
+  background: var(--npa-surface-subtle);
+}
+
+.lg-kpi-btn:focus-visible {
+  outline: 2px solid transparent;
+  border-color: var(--npa-focus);
+  box-shadow: var(--npa-focus-shadow);
+}
+
+.lg-overview-dl {
+  grid-template-columns: 140px minmax(0, 1fr);
+  margin: 0;
+}
+
+/* 顶部工具条与行内查询条 */
+.lg-toolbar {
+  gap: var(--npa-sp-2);
+  margin: 0;
+}
+
+.lg-toolbar > .np-select,
+.lg-toolbar > .np-btn,
+.lg-toolbar > .np-input {
+  margin: 0;
+}
+
+.lg-toolbar__search {
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.lg-inline-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+  min-width: 0;
+}
+
+.lg-inline-bar > .lg-grow-input {
+  flex: 1 1 260px;
+  max-width: 440px;
+}
+
+.lg-back-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--npa-sp-2);
+  margin-bottom: calc(var(--npa-sp-2) * -1);
+}
+
+/* 分页栏 */
+.lg-pager {
+  justify-content: space-between;
+  padding-top: var(--npa-sp-2);
+  border-top: 1px solid var(--npa-border-subtle);
+}
+
+.lg-pager__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-3);
+}
+
+/* 设置页：保持原生 NPUI 左标签表单节奏并精细控制输入框宽度 */
+.lg-admin .np-settings__row {
+  grid-template-columns: 210px minmax(0, 1fr);
+  column-gap: var(--npa-sp-8);
+}
+
+.lg-admin .np-settings__label {
+  padding: 16px 0;
+}
+
+.lg-admin .np-settings__control {
+  padding: 12px 0;
+}
+
+.lg-number,
+.lg-admin .np-settings__control > .np-input.lg-number {
+  width: 8.5rem;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-admin .np-settings__control > .np-input.lg-wide-input {
+  width: 500px;
+  max-width: 100%;
+}
+
+.lg-admin .np-settings__control > .np-input-group.lg-unit-group {
+  width: auto;
+  max-width: 100%;
+}
+
+.lg-unit-group > .lg-unit-input {
+  width: 6.5rem;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-unit-group > .np-input-group__addon {
+  font-size: var(--npa-fs-md);
+}
+
+.lg-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-muted {
+  color: var(--npa-text-3);
+  font-size: var(--npa-fs-sm);
+}
+
+.lg-mono {
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: var(--npa-fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* MMDB 简洁列表与弹窗配置（宽松留白 + 原生 NPUI <dialog class="np-dialog">） */
+.lg-mmdb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lg-mmdb-item + .lg-mmdb-item {
+  border-top: 1px solid var(--npa-border-subtle);
+}
+
+.lg-mmdb-item__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--npa-sp-4);
+  padding: 16px 20px;
+  min-width: 0;
+}
+
+.lg-mmdb-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lg-mmdb-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+}
+
+.lg-mmdb-item__title {
+  color: var(--npa-text-heading);
+  font-size: var(--npa-fs-lg);
+  font-weight: var(--npa-fw-semibold);
+}
+
+.lg-mmdb-item__meta {
+  color: var(--npa-text-3);
+  font-size: var(--npa-fs-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.lg-mmdb-item__error {
+  color: var(--npa-danger-fg);
+  font-size: var(--npa-fs-sm);
+  line-height: 1.5;
+}
+
+.lg-mmdb-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--npa-sp-2);
+  flex: none;
+  white-space: nowrap;
+}
+
+.lg-mmdb-dialog {
+  width: 620px;
+}
+
+.lg-mmdb-dialog .np-select {
+  max-width: none;
+}
+
+.lg-mmdb-dialog .lg-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--npa-sp-2);
+}
+
+.lg-mmdb-dialog .lg-field-head > .np-label {
+  padding: 0;
+}
+
+.lg-mmdb-dialog__note {
+  margin: 0;
+  color: var(--npa-text-3);
+  font-size: var(--npa-fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-remote-cycle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--npa-sp-3);
+}
+
+.lg-interval-group {
+  width: auto;
+  flex: none;
+}
+
+.lg-interval-group > .np-input-group__addon {
+  padding: 0 8px;
+  font-size: var(--npa-fs-md);
+}
+
+.lg-interval-group > .lg-interval-input {
+  width: 4.5rem;
+  flex: none;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 紧凑 NPUI 拖放上传区（复用 .np-dropzone 与 .np-sr） */
+.lg-dropzone {
+  position: relative;
+  width: 100%;
+  padding: var(--npa-sp-5) var(--npa-sp-4);
+  border-width: 2px;
+  border-radius: var(--npa-r-md);
+  gap: var(--npa-sp-2);
+  background: var(--npa-surface-subtle);
+  transition: border-color var(--npa-dur-1) var(--npa-ease), background-color var(--npa-dur-1) var(--npa-ease);
+}
+
+.lg-dropzone.is-over {
+  background: var(--npa-accent-soft);
+}
+
+.lg-dropzone__lead {
+  margin: 0;
+  color: var(--npa-text-body);
+  font-size: var(--npa-fs-md);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.lg-dropzone__lead.is-selected {
+  color: var(--npa-text-heading);
+  font-weight: var(--npa-fw-semibold);
+}
+
+.lg-dropzone__hint {
+  margin: 0;
+  color: var(--npa-text-3);
+  font-size: var(--npa-fs-xs);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* IP 诊断结果与用户画像详情 */
+.lg-lookup-dl {
+  grid-template-columns: 150px minmax(0, 1fr);
+  border: 1px solid var(--npa-border-subtle);
+  border-radius: var(--npa-r-sm);
+  margin: 0;
+}
+
+.lg-user-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--npa-sp-2) var(--npa-sp-5);
+  color: var(--npa-text-2);
+  font-size: var(--npa-fs-md);
+}
+
+.lg-dim-block {
+  display: grid;
+  gap: var(--npa-sp-2);
+  padding-bottom: var(--npa-sp-3);
+  border-bottom: 1px solid var(--npa-border-subtle);
+}
+
+.lg-dim-block:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.lg-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--npa-sp-3);
+  padding: var(--npa-sp-3);
+  border: 1px solid var(--npa-border-subtle);
+  border-radius: var(--npa-r-sm);
+  background: var(--npa-surface-subtle);
+}
+
+.lg-pair-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--npa-sp-2);
+  align-items: center;
+  color: var(--npa-text-3);
+  font-size: var(--npa-fs-sm);
+}
+
+.lg-table-cell-wrap {
+  max-width: 26rem;
+  overflow-wrap: anywhere;
+}
+
+.lg-thresholds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--npa-sp-3);
+}
+
+.lg-thresholds > .np-field {
+  width: 8rem;
+}
+
+.lg-dialog-desc {
+  margin: 0;
+  color: var(--npa-text-2);
+}
+
+@media (max-width: 782px) {
+  .lg-admin .np-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lg-admin .np-settings__row {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .lg-admin .np-settings__label {
+    padding: var(--npa-sp-2) 0 0;
+  }
+
+  .lg-admin .np-settings__control {
+    padding: var(--npa-sp-2) 0 var(--npa-sp-3);
+  }
+
+  .lg-admin .np-settings__control > .np-input.lg-wide-input {
+    width: 100%;
+  }
+
+  .lg-mmdb-item__row {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+  }
+
+  .lg-pair-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lg-admin .np-meter {
+    grid-template-columns: minmax(0, 1fr) 56px;
+  }
+
+  .lg-admin .np-meter > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .lg-lookup-dl,
+  .lg-overview-dl {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,169 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>NetPress.Plugins.CloudMedia</RootNamespace>
+    <AssemblyName>NetPress.Plugins.CloudMedia</AssemblyName>
+    <PackageId>netpress.cloud-media</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>NetPress</Authors>
+    <Description>将 NetPress 媒体库无缝对接 S3 兼容云存储与 CDN，支持多云厂商预设、存量双向同步与本地空间释放、文章 URL 无损重写及云端桶零拷贝导入。</Description>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <IncludeSymbols>false</IncludeSymbols>
+    <NetPressPluginManifest>$(MSBuildProjectDirectory)/plugin.json</NetPressPluginManifest>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);CloudMediaIncludePackageFiles</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="NetPress.Sdk">
+      <HintPath>$(NetPressRuntimeDir)/NetPress.Sdk.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NetPress.Sdk.Data">
+      <HintPath>$(NetPressRuntimeDir)/NetPress.Sdk.Data.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AWSSDK.Core">
+      <HintPath>$(NetPressRuntimeDir)/AWSSDK.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AWSSDK.S3">
+      <HintPath>$(NetPressRuntimeDir)/AWSSDK.S3.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>$(NetPressRuntimeDir)/Microsoft.EntityFrameworkCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Abstractions">
+      <HintPath>$(NetPressRuntimeDir)/Microsoft.EntityFrameworkCore.Abstractions.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Relational">
+      <HintPath>$(NetPressRuntimeDir)/Microsoft.EntityFrameworkCore.Relational.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>$(NetPressRuntimeDir)/Microsoft.Data.Sqlite.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MySql.Data">
+      <HintPath>$(NetPressRuntimeDir)/MySql.Data.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Npgsql">
+      <HintPath>$(NetPressRuntimeDir)/Npgsql.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NuGet.Versioning">
+      <HintPath>$(NetPressRuntimeDir)/NuGet.Versioning.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NetPress.Plugins.CloudMedia.Tests" />
+    <Compile Remove="Contracts/**" />
+    <None Remove="Contracts/**" />
+    <EmbeddedResource Remove="Contracts/**" />
+    <ProjectReference Include="Contracts/NetPress.Plugins.CloudMedia.Contracts.csproj" />
+    <None Include="$(NetPressPluginManifest)" Pack="false" CopyToOutputDirectory="Never" />
+    <Content Include="wwwroot/**" Exclude="wwwroot/**/._*;wwwroot/**/.DS_Store" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="wwwroot/" />
+  </ItemGroup>
+
+  <UsingTask TaskName="CloudMediaSyncManifest" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <ManifestPath ParameterType="System.String" Required="true" />
+      <Version ParameterType="System.String" Required="true" />
+      <AssemblyFileName ParameterType="System.String" Required="true" />
+      <OutputPath ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Runtime.Serialization.Json" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Xml" />
+      <Using Namespace="System.Xml.Linq" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+var source = File.ReadAllText(ManifestPath);
+XElement root;
+using (var reader = JsonReaderWriterFactory.CreateJsonReader(Encoding.UTF8.GetBytes(source), XmlDictionaryReaderQuotas.Max))
+{
+    root = XElement.Load(reader);
+}
+var versionEl = root.Element("version");
+if (versionEl != null)
+{
+    versionEl.SetAttributeValue("type", "string");
+    versionEl.Value = Version;
+}
+else
+{
+    root.AddFirst(new XElement("version", new XAttribute("type", "string"), Version));
+}
+var assemblyEl = root.Element("assembly");
+if (assemblyEl != null)
+{
+    assemblyEl.SetAttributeValue("type", "string");
+    assemblyEl.Value = AssemblyFileName;
+}
+else
+{
+    root.Add(new XElement("assembly", new XAttribute("type", "string"), AssemblyFileName));
+}
+string json;
+using (var output = new MemoryStream())
+{
+    using (var writer = JsonReaderWriterFactory.CreateJsonWriter(output, new UTF8Encoding(false), false, true, "  "))
+    {
+        root.Save(writer);
+    }
+    json = Encoding.UTF8.GetString(output.ToArray()) + Environment.NewLine;
+}
+var dir = Path.GetDirectoryName(OutputPath);
+if (!string.IsNullOrEmpty(dir))
+{
+    Directory.CreateDirectory(dir);
+}
+if (!File.Exists(OutputPath) || File.ReadAllText(OutputPath) != json)
+{
+    File.WriteAllText(OutputPath, json, new UTF8Encoding(false));
+}
+]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="CloudMediaPrepareManifest" BeforeTargets="AssignTargetPaths;GenerateNuspec">
+    <PropertyGroup>
+      <_CloudMediaSyncedManifest>$(IntermediateOutputPath)plugin.json</_CloudMediaSyncedManifest>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(NetPressPluginManifest)')" Text="找不到插件清单 $(NetPressPluginManifest)。" />
+    <CloudMediaSyncManifest ManifestPath="$(NetPressPluginManifest)" Version="$(PackageVersion)" AssemblyFileName="$(TargetFileName)" OutputPath="$(_CloudMediaSyncedManifest)" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(_CloudMediaSyncedManifest)" LogicalName="plugin.json" Visible="false" />
+      <FileWrites Include="$(_CloudMediaSyncedManifest)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CloudMediaCopyManifestToOutput" AfterTargets="CopyFilesToOutputDirectory" DependsOnTargets="CloudMediaPrepareManifest">
+    <Copy SourceFiles="$(_CloudMediaSyncedManifest)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <FileWrites Include="$(OutDir)plugin.json" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CloudMediaIncludePackageFiles" DependsOnTargets="ResolveReferences;CloudMediaPrepareManifest">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(_CloudMediaSyncedManifest)" PackagePath="/" />
+      <TfmSpecificPackageFile Include="$(TargetDir)$(AssemblyName).deps.json" Condition="Exists('$(TargetDir)$(AssemblyName).deps.json')" PackagePath="lib/$(TargetFramework)/" />
+      <TfmSpecificPackageFile Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll'" PackagePath="lib/$(TargetFramework)/" />
+    </ItemGroup>
+  </Target>
+
+</Project>

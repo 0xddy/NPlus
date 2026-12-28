@@ -1,0 +1,12 @@
+{
+  "$schema": "https://netpress.dev/schemas/plugin.v1.json",
+  "id": "netpress.dbo",
+  "name": "NP-DBO",
+  "version": "1.0.0",
+  "description": "NetPress 原生数据库优化与底层管理工具：提供文章修订/评论/任务/令牌与疑似残留数据智能清理、三库引擎维护，以及完整的表结构管理、数据浏览编辑、全库搜索、SQL 控制台与导入导出。",
+  "authors": ["NetPress"],
+  "license": "MIT",
+  "requires": { "netpress": ">=1.0.0-preview.0.823.12" },
+  "assembly": "NetPress.Plugins.Dbo.dll",
+  "category": "tools"
+}

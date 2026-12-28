@@ -1,0 +1,12 @@
+{
+  "$schema": "https://netpress.dev/schemas/plugin.v1.json",
+  "id": "netpress.login-guard",
+  "name": "Login Guard",
+  "version": "1.1.8",
+  "description": "账号登录异常监测与疑似共享账号研判工具，支持 GeoCN 与 MaxMind GeoLite2 多层 MMDB 离线定位、五维风险评分、证据链时间线与人工处置。",
+  "authors": ["NetPress"],
+  "license": "MIT",
+  "requires": { "netpress": ">=1.0.0-preview.0.823.12" },
+  "assembly": "NetPress.Plugins.LoginGuard.dll",
+  "category": "tools"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://netpress.dev/schemas/plugin.v1.json",
+  "id": "netpress.cloud-media",
+  "name": "Cloud Media",
+  "version": "1.0.0",
+  "description": "将 NetPress 媒体库无缝对接 S3 兼容云存储与 CDN，支持多云厂商预设、存量双向同步与本地空间释放、文章 URL 无损重写及云端桶零拷贝导入。",
+  "authors": ["NetPress"],
+  "license": "MIT",
+  "requires": { "netpress": ">=1.0.0-preview.0.823.12" },
+  "exports": ["NetPress.Plugins.CloudMedia.Contracts"],
+  "replaces": ["NetPress.Media.IFileStoreResolver"],
+  "assembly": "NetPress.Plugins.CloudMedia.dll",
+  "category": "media"
+}

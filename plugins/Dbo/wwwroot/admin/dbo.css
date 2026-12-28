@@ -1,0 +1,1327 @@
+/* NP-DBO 后台样式：100% 复用 NetPress 原生 NPUI 组件与 --npa-* 设计变量 */
+
+.dbo-tabs-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--npa-sp-3);
+  border-bottom: 1px solid var(--npa-border);
+  margin-bottom: var(--npa-sp-4);
+}
+
+.dbo-tabs-bar > .np-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-bottom: -1px;
+  border-bottom: 0;
+}
+
+.dbo-tabs-bar__cta {
+  flex: none;
+  margin-bottom: 6px;
+}
+
+.dbo-admin .dbo-wb-launcher__body {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--npa-sp-4);
+}
+
+.dbo-wb-launcher__info {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.dbo-wb-launcher__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+}
+
+.dbo-panels,
+.dbo-panel,
+.dbo-form,
+.dbo-stack {
+  display: grid;
+  gap: var(--npa-sp-4);
+  min-width: 0;
+}
+
+.dbo-panel[hidden],
+.dbo-admin [hidden],
+.dbo-stack:empty,
+.dbo-slot:empty {
+  display: none !important;
+}
+
+.dbo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+  min-width: 0;
+}
+
+.dbo-row--between {
+  justify-content: space-between;
+}
+
+.dbo-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+  padding: 4px 0;
+}
+
+.dbo-admin .np-card__title,
+.dbo-admin .np-card__desc {
+  margin: 0;
+}
+
+.dbo-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.dbo-nowrap {
+  white-space: nowrap;
+}
+
+.dbo-muted {
+  color: var(--npa-text-3);
+  font-size: var(--npa-fs-sm);
+}
+
+.dbo-clean-item__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--npa-text-heading);
+}
+
+.dbo-clean-item__meta {
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.dbo-clean-item__warn {
+  color: var(--npa-warning-solid, var(--npa-text-2));
+}
+
+.dbo-info-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--npa-border);
+  color: var(--npa-text-3);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: help;
+  flex: none;
+}
+
+.dbo-info-tip:hover,
+.dbo-info-tip:focus-visible {
+  color: var(--npa-accent);
+  border-color: var(--npa-accent);
+  outline: none;
+}
+
+.dbo-mono {
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: var(--npa-fs-sm);
+  overflow-wrap: break-word;
+}
+
+.dbo-null {
+  color: var(--npa-text-3);
+  font-style: italic;
+  font-size: var(--npa-fs-xs, 12px);
+}
+
+/* 表格垂直居中与复选框严格居中对齐 */
+.dbo-admin .np-table--middle th,
+.dbo-admin .np-table--middle td {
+  vertical-align: middle;
+}
+
+.dbo-admin .np-table--middle .np-col-check {
+  width: 38px;
+  box-sizing: border-box;
+  padding: 8px 0 8px 12px;
+  vertical-align: middle;
+  line-height: 0;
+}
+
+.dbo-admin .np-table--middle .np-col-check > input {
+  display: block;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.dbo-table-empty-cell {
+  padding: var(--npa-sp-6) var(--npa-sp-4) !important;
+  text-align: center !important;
+  color: var(--npa-text-3);
+}
+
+/* GPU 合成层骨架动画 */
+.dbo-admin .np-skel {
+  position: relative;
+  overflow: hidden;
+  background: var(--npa-surface-sunken);
+  animation: none;
+}
+
+.dbo-admin .np-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--npa-surface-subtle) 50%, transparent 100%);
+  transform: translateX(-100%);
+  will-change: transform;
+  animation: dbo-shimmer 1.1s linear infinite;
+}
+
+@keyframes dbo-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.dbo-skel-row td {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.dbo-skel-bar {
+  height: 12px;
+}
+
+.dbo-loading-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--npa-text-3);
+  font-size: var(--npa-fs-sm);
+}
+
+/* 工具条与分页 */
+.dbo-data-head {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.dbo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.dbo-toolbar .np-select,
+.dbo-row .np-select,
+.dbo-head-actions .np-select {
+  width: auto;
+  flex: none;
+  padding-right: 28px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.dbo-toolbar .np-select--sm {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 26px 0 10px;
+  line-height: 30px;
+  font-size: var(--npa-fs-sm);
+  background-position: right 6px center;
+}
+
+.dbo-toolbar .np-input--sm {
+  height: 32px;
+  min-height: 32px;
+}
+
+.dbo-alert-detail {
+  margin: 6px 0 0;
+  padding: 0;
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  color: inherit;
+  opacity: 0.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* SQL 原生错误诊断面板 */
+.dbo-sql-error {
+  margin: var(--npa-sp-3) var(--npa-sp-4);
+  padding: var(--npa-sp-3) var(--npa-sp-4);
+  border: 1px solid color-mix(in srgb, var(--npa-danger-line, #dc2626) 45%, var(--npa-border));
+  border-radius: var(--npa-r-md);
+  background: color-mix(in srgb, var(--npa-danger-line, #dc2626) 6%, var(--npa-surface));
+  display: grid;
+  gap: var(--npa-sp-2);
+}
+
+.dbo-sql-error__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--npa-sp-2);
+  color: var(--npa-danger-text, #b91c1c);
+  font-size: var(--npa-fs-sm);
+}
+
+.dbo-sql-error__pre {
+  margin: 0;
+  padding: var(--npa-sp-2) var(--npa-sp-3);
+  border: 1px solid var(--npa-border-subtle);
+  border-radius: var(--npa-r-sm);
+  background: var(--npa-surface);
+  color: var(--npa-text-heading);
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.dbo-sql-error__label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--npa-text-3);
+  margin-top: 2px;
+}
+
+.dbo-sql-error__sql {
+  margin: 0;
+  padding: var(--npa-sp-2) var(--npa-sp-3);
+  border: 1px solid var(--npa-border-subtle);
+  border-radius: var(--npa-r-sm);
+  background: var(--npa-surface-subtle);
+  color: var(--npa-text-body);
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.dbo-head-actions .np-select {
+  min-width: 150px;
+}
+
+.dbo-toolbar__search {
+  flex: 0 1 260px;
+  width: 260px;
+  min-width: 180px;
+  max-width: 280px;
+}
+
+.dbo-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--npa-sp-2);
+  padding: var(--npa-sp-3) var(--npa-sp-4);
+  border-top: 1px solid var(--npa-border-subtle);
+}
+
+.dbo-pager__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+}
+
+.dbo-pager__size {
+  width: auto;
+  min-width: 0;
+}
+
+/* 操作瓦片网格（引擎维护、表操作） */
+.dbo-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--npa-sp-3);
+}
+
+.dbo-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--npa-sp-3);
+  padding: var(--npa-sp-4);
+  border: 1px solid var(--npa-border);
+  border-radius: var(--npa-r-md);
+  background: var(--npa-surface-subtle);
+  min-width: 0;
+}
+
+.dbo-tile--danger {
+  border-color: var(--npa-danger-line, var(--npa-border));
+}
+
+.dbo-tile__title {
+  color: var(--npa-text-heading);
+  font-size: var(--npa-fs-md);
+  font-weight: var(--npa-fw-semibold);
+}
+
+.dbo-tile__desc {
+  margin: 0;
+  color: var(--npa-text-3);
+  font-size: var(--npa-fs-sm);
+  line-height: 1.5;
+}
+
+.dbo-tile__foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--npa-sp-2);
+}
+
+/* 路径面包屑栏 */
+.dbo-pathbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--npa-sp-2);
+  padding: var(--npa-sp-2) var(--npa-sp-3);
+  border: 1px solid var(--npa-border);
+  border-radius: var(--npa-r-md);
+  background: var(--npa-surface);
+}
+
+.dbo-link-btn {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  color: var(--npa-accent);
+  font: inherit;
+  font-weight: var(--npa-fw-semibold);
+  cursor: pointer;
+  text-align: left;
+}
+
+.dbo-link-btn:hover {
+  text-decoration: underline;
+}
+
+/* 单表数据网格单元格 */
+.dbo-cell-preview {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dbo-cell-preview:hover {
+  color: var(--npa-accent);
+}
+
+/* 操作列禁止换行 */
+.dbo-col-actions {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.dbo-actions {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dbo-actions > .np-btn {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 可拖动调整列宽的固定布局表格 */
+.dbo-table--fixed {
+  table-layout: fixed;
+}
+
+.dbo-table--fixed th,
+.dbo-table--fixed td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dbo-table--fixed th .dbo-link-btn {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dbo-table--fixed .dbo-cell-preview {
+  max-width: none;
+  width: 100%;
+}
+
+.dbo-th-resizable {
+  position: relative;
+  padding-right: 14px !important;
+}
+
+.dbo-col-resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 3;
+  user-select: none;
+}
+
+.dbo-col-resizer::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: 3px;
+  width: 2px;
+  border-radius: 1px;
+  background: transparent;
+  transition: background 0.12s ease;
+}
+
+.dbo-col-resizer:hover::after,
+.dbo-col-resizer.is-resizing::after {
+  background: var(--npa-accent);
+}
+
+body.dbo-col-resizing,
+body.dbo-col-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* 单元格点击弹窗查看 / 编辑 */
+.dbo-cell-clickable {
+  cursor: pointer;
+}
+
+.dbo-cell-clickable:hover {
+  background: color-mix(in srgb, var(--npa-accent) 5%, transparent);
+}
+
+.dbo-cell--saved {
+  animation: dbo-cell-saved 1.2s ease;
+}
+
+@keyframes dbo-cell-saved {
+  0% {
+    background: color-mix(in srgb, #16a34a 24%, transparent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+/* 单元格查看/编辑弹窗（JSON 语法高亮 + 二进制 + 类型辅助） */
+.dbo-cell-dlg__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--npa-sp-2);
+}
+
+.dbo-cell-dlg__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--npa-sp-2);
+}
+
+.dbo-cell-dlg__status {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+.dbo-cell-dlg__status--ok {
+  color: #15803d;
+}
+
+.dbo-cell-dlg__status--err {
+  color: var(--npa-danger-text, #dc2626);
+}
+
+.dbo-cell-dlg__textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 160px;
+  flex-shrink: 0;
+  resize: vertical;
+  font-size: 13px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.dbo-cell-dlg__textarea:focus {
+  border-color: var(--npa-text-3, #9ca3af);
+  box-shadow: none;
+  outline: none;
+}
+
+.dbo-cell-dlg__binary {
+  padding: var(--npa-sp-3) var(--npa-sp-4);
+  border: 1px solid var(--npa-border-subtle);
+  border-radius: var(--npa-r-md);
+  background: var(--npa-surface-subtle);
+}
+
+/* JSON 语法高亮 Token（禁用粗体保持与 textarea 字符宽度一致） */
+.dbo-json-preview,
+.dbo-json-editor {
+  --dbo-json-key: #0550ae;
+  --dbo-json-str: #0a7a4f;
+  --dbo-json-num: #b45309;
+  --dbo-json-bool: #8250df;
+  --dbo-json-null: #6e7781;
+  --dbo-json-punct: #57606a;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dbo-json-preview,
+  .dbo-json-editor {
+    --dbo-json-key: #79c0ff;
+    --dbo-json-str: #a5d6ff;
+    --dbo-json-num: #f2cc60;
+    --dbo-json-bool: #d2a8ff;
+    --dbo-json-null: #8b949e;
+    --dbo-json-punct: #8b949e;
+  }
+}
+
+:root[data-theme="dark"] .dbo-json-preview,
+:root[data-theme="dark"] .dbo-json-editor,
+.dark .dbo-json-preview,
+.dark .dbo-json-editor {
+  --dbo-json-key: #79c0ff;
+  --dbo-json-str: #a5d6ff;
+  --dbo-json-num: #f2cc60;
+  --dbo-json-bool: #d2a8ff;
+  --dbo-json-null: #8b949e;
+  --dbo-json-punct: #8b949e;
+}
+
+.dbo-json-key { color: var(--dbo-json-key); }
+.dbo-json-str { color: var(--dbo-json-str); }
+.dbo-json-num { color: var(--dbo-json-num); }
+.dbo-json-bool { color: var(--dbo-json-bool); }
+.dbo-json-null { color: var(--dbo-json-null); font-style: italic; }
+.dbo-json-punct { color: var(--dbo-json-punct); }
+
+.dbo-json-editor {
+  position: relative;
+  height: 320px;
+  min-height: 200px;
+  max-height: 60vh;
+  flex-shrink: 0;
+  resize: vertical;
+  overflow: hidden;
+  border: 1px solid var(--npa-border);
+  border-radius: var(--npa-r-sm);
+  background: var(--npa-surface);
+  transition: border-color 0.12s ease;
+}
+
+.dbo-json-editor:focus-within {
+  border-color: var(--npa-text-3, #9ca3af);
+  box-shadow: none;
+}
+
+.dbo-json-editor.is-disabled {
+  background: var(--npa-surface-sunken);
+  opacity: 0.7;
+}
+
+.dbo-json-editor__hl,
+.dbo-json-editor__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  box-sizing: border-box;
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.dbo-json-editor__hl {
+  padding-bottom: 32px;
+  padding-right: 32px;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--npa-text-body);
+  background: transparent;
+}
+
+.dbo-json-editor__hl > code {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+.dbo-json-editor__input {
+  overflow: auto;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--npa-text-heading, #111827);
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.dbo-json-editor__input:focus {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.dbo-json-editor__input::selection {
+  background: color-mix(in srgb, var(--npa-accent, #2563eb) 22%, transparent);
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 多条件筛选条 */
+.dbo-filter-list {
+  display: grid;
+  gap: var(--npa-sp-2);
+  padding: var(--npa-sp-3);
+  border: 1px solid var(--npa-border-subtle);
+  border-radius: var(--npa-r-sm);
+  background: var(--npa-surface-subtle);
+}
+
+.dbo-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--npa-sp-2);
+}
+
+/* SQL 控制台 */
+.dbo-sql-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--npa-sp-4);
+  min-width: 0;
+}
+
+.dbo-sql-layout--with-schema {
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+
+.dbo-schema-sidebar {
+  border: 1px solid var(--npa-border);
+  border-radius: var(--npa-r-md);
+  background: var(--npa-surface);
+  max-height: 540px;
+  overflow: auto;
+  padding: var(--npa-sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--npa-sp-2);
+}
+
+.dbo-schema-item > summary {
+  cursor: pointer;
+  padding: 4px 2px;
+  font-size: var(--npa-fs-sm);
+  font-weight: var(--npa-fw-semibold);
+  color: var(--npa-text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dbo-schema-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0 6px 12px;
+}
+
+.dbo-schema-col-btn {
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 2px 4px;
+  border-radius: var(--npa-r-sm);
+  color: var(--npa-text-2);
+  font-size: var(--npa-fs-xs, 12px);
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  cursor: pointer;
+}
+
+.dbo-schema-col-btn:hover {
+  background: var(--npa-surface-subtle);
+  color: var(--npa-accent);
+}
+
+.dbo-sql-editor {
+  width: 100%;
+  min-height: 200px;
+  resize: vertical;
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 13px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.dbo-sql-editor:focus {
+  border-color: var(--npa-text-3, #9ca3af);
+  box-shadow: none;
+  outline: none;
+}
+
+/* 原生代码编辑器：克制的 IDE 边框 + 行号栏 + 同步高亮层 */
+.dbo-code-editor {
+  --dbo-tok-kw: #0550ae;
+  --dbo-tok-fn: #8250df;
+  --dbo-tok-table: #116329;
+  --dbo-tok-string: #0a7a4f;
+  --dbo-tok-num: #b45309;
+  --dbo-tok-comment: #6e7781;
+  --dbo-tok-ident: #953800;
+  --dbo-tok-op: #57606a;
+
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  height: 220px;
+  min-height: 160px;
+  max-height: 70vh;
+  resize: vertical;
+  overflow: hidden;
+  border: 1px solid var(--npa-border);
+  border-radius: var(--npa-r-sm);
+  background: var(--npa-surface);
+  transition: border-color 0.12s ease;
+}
+
+.dbo-code-editor:focus-within {
+  border-color: var(--npa-text-3, #9ca3af);
+  box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dbo-code-editor {
+    --dbo-tok-kw: #79c0ff;
+    --dbo-tok-fn: #d2a8ff;
+    --dbo-tok-table: #7ee787;
+    --dbo-tok-string: #a5d6ff;
+    --dbo-tok-num: #f2cc60;
+    --dbo-tok-comment: #8b949e;
+    --dbo-tok-ident: #ffa657;
+    --dbo-tok-op: #8b949e;
+  }
+}
+
+:root[data-theme="dark"] .dbo-code-editor,
+.dark .dbo-code-editor {
+  --dbo-tok-kw: #79c0ff;
+  --dbo-tok-fn: #d2a8ff;
+  --dbo-tok-table: #7ee787;
+  --dbo-tok-string: #a5d6ff;
+  --dbo-tok-num: #f2cc60;
+  --dbo-tok-comment: #8b949e;
+  --dbo-tok-ident: #ffa657;
+  --dbo-tok-op: #8b949e;
+}
+
+.dbo-code-editor__gutter {
+  overflow: hidden;
+  padding: 12px 8px 32px 4px;
+  border-right: 1px solid var(--npa-border-subtle);
+  background: var(--npa-surface-subtle);
+  color: var(--npa-text-3);
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 12px;
+  line-height: 21px;
+  text-align: right;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.dbo-code-editor__canvas {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--npa-surface);
+}
+
+.dbo-code-editor__hl,
+.dbo-code-editor__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  box-sizing: border-box;
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.dbo-code-editor__hl {
+  padding-bottom: 32px;
+  padding-right: 32px;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--npa-text-body);
+  background: transparent;
+}
+
+.dbo-code-editor__hl > code {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+.dbo-code-editor__input {
+  overflow: auto;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--npa-text-heading, #111827);
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.dbo-code-editor__input:focus {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.dbo-code-editor__input::placeholder {
+  color: var(--npa-text-3);
+  -webkit-text-fill-color: var(--npa-text-3);
+}
+
+.dbo-code-editor__input::selection {
+  background: color-mix(in srgb, var(--npa-accent, #2563eb) 22%, transparent);
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.dbo-code-editor__mirror {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 语法高亮 Token（仅着色彩/斜体，禁用粗体确保与 textarea 字符宽度像素级一致） */
+.dbo-tok-kw { color: var(--dbo-tok-kw); }
+.dbo-tok-fn { color: var(--dbo-tok-fn); }
+.dbo-tok-table { color: var(--dbo-tok-table); }
+.dbo-tok-string { color: var(--dbo-tok-string); }
+.dbo-tok-num { color: var(--dbo-tok-num); }
+.dbo-tok-comment { color: var(--dbo-tok-comment); font-style: italic; }
+.dbo-tok-ident { color: var(--dbo-tok-ident); }
+.dbo-tok-op { color: var(--dbo-tok-op); }
+
+/* 实时库表自动补全弹窗 */
+.dbo-ac {
+  position: fixed;
+  z-index: 1200;
+  width: min(380px, calc(100vw - 24px));
+  min-width: 260px;
+  border: 1px solid var(--npa-border);
+  border-radius: var(--npa-r-md);
+  background: var(--npa-surface);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  font-family: var(--npa-font);
+}
+
+.dbo-ac[hidden] {
+  display: none !important;
+}
+
+.dbo-ac__list {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.dbo-ac__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: var(--npa-r-sm);
+  cursor: pointer;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--npa-text-body);
+}
+
+.dbo-ac__item:hover {
+  background: var(--npa-surface-subtle);
+}
+
+.dbo-ac__item.is-active {
+  background: color-mix(in srgb, var(--npa-accent, #2563eb) 12%, var(--npa-surface));
+  color: var(--npa-text-heading);
+}
+
+.dbo-ac__kind {
+  flex: none;
+  min-width: 38px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: center;
+  background: var(--npa-surface-sunken);
+  color: var(--npa-text-2);
+}
+
+.dbo-ac__kind--table { color: #116329; background: color-mix(in srgb, #16a34a 12%, transparent); }
+.dbo-ac__kind--view { color: #0550ae; background: color-mix(in srgb, #2563eb 12%, transparent); }
+.dbo-ac__kind--pk { color: #b45309; background: color-mix(in srgb, #d97706 14%, transparent); }
+.dbo-ac__kind--col { color: var(--npa-text-2); background: var(--npa-surface-sunken); }
+.dbo-ac__kind--alias { color: #0a7a4f; background: color-mix(in srgb, #059669 12%, transparent); }
+.dbo-ac__kind--fn { color: #8250df; background: color-mix(in srgb, #7c3aed 12%, transparent); }
+.dbo-ac__kind--kw { color: #0550ae; background: color-mix(in srgb, #2563eb 10%, transparent); }
+
+.dbo-ac__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 12.5px;
+}
+
+.dbo-ac__meta {
+  flex: none;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--npa-text-3);
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+.dbo-ac__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--npa-border-subtle);
+  background: var(--npa-surface-subtle);
+  font-size: 11px;
+  color: var(--npa-text-3);
+}
+
+.dbo-code-block {
+  margin: 0;
+  padding: var(--npa-sp-3);
+  border: 1px solid var(--npa-border-subtle);
+  border-radius: var(--npa-r-sm);
+  background: var(--npa-surface-subtle);
+  color: var(--npa-text-body);
+  font-family: var(--npa-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: var(--npa-fs-sm);
+  line-height: 1.55;
+  overflow: auto;
+  max-height: 420px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.dbo-code-block > code {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+/* 设置表单（对齐 AGENTS.md） */
+.dbo-admin .np-settings__row {
+  grid-template-columns: 200px minmax(0, 1fr);
+  column-gap: var(--npa-sp-8);
+}
+
+.dbo-admin .np-settings__label {
+  padding: 15px 0;
+}
+
+.dbo-admin .np-settings__control {
+  padding: 11px 0;
+}
+
+.dbo-input-sm {
+  width: 120px;
+  max-width: 100%;
+}
+
+.dbo-input-md {
+  width: 260px;
+  max-width: 100%;
+}
+
+/* 原生弹窗表单布局 */
+.dbo-dialog,
+.dbo-dialog *,
+.dbo-dialog *::before,
+.dbo-dialog *::after {
+  box-sizing: border-box;
+}
+
+.dbo-dialog .np-dialog__title {
+  overflow-wrap: anywhere;
+}
+
+.dbo-dialog .np-dialog__head > .np-icon-btn {
+  align-self: center;
+  margin-top: 0;
+}
+
+.dbo-dialog .np-check {
+  align-items: center;
+}
+
+.dbo-dialog .np-check > input {
+  margin: 0;
+}
+
+.dbo-dialog .np-check__text {
+  line-height: 1.4;
+}
+
+.dbo-dialog .dbo-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* 弹窗内 Top-Layer Toast（popover="manual" 浮于 <dialog> 之上，不挤压弹窗 UI） */
+.dbo-toast-stack {
+  position: fixed;
+  inset: auto;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  z-index: var(--npa-z-toast, 70);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.dbo-toast-stack[popover]:not(:popover-open) {
+  display: none;
+}
+
+.dbo-toast-stack > .np-toast {
+  width: auto;
+  min-width: 260px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 10px 10px 10px 16px;
+  align-items: flex-start;
+  pointer-events: auto;
+  word-break: break-word;
+}
+
+.dbo-toast-stack > .np-toast .np-toast__icon {
+  margin-top: 1px;
+}
+
+.dbo-dialog-wide {
+  width: min(760px, calc(100vw - 32px));
+}
+
+.dbo-dialog-form {
+  display: grid;
+  gap: var(--npa-sp-3);
+  max-height: 64vh;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.dbo-field {
+  display: grid;
+  gap: 6px;
+}
+
+.dbo-field__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--npa-sp-2);
+}
+
+.dbo-field__label {
+  font-size: var(--npa-fs-sm);
+  font-weight: var(--npa-fw-semibold);
+  color: var(--npa-text-heading);
+}
+
+.dbo-adv-box {
+  border-radius: var(--npa-r-md);
+  box-shadow: none;
+}
+
+.dbo-adv-box > summary {
+  font-size: var(--npa-fs-md);
+  font-weight: var(--npa-fw-semibold);
+}
+
+.dbo-adv-box__body {
+  padding: var(--npa-sp-3) var(--npa-sp-4) var(--npa-sp-4);
+}
+
+/* 两列导出/导入布局 */
+.dbo-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--npa-sp-4);
+}
+
+.dbo-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: var(--npa-sp-2);
+  max-height: 220px;
+  overflow: auto;
+  padding: var(--npa-sp-3);
+  border: 1px solid var(--npa-border-subtle);
+  border-radius: var(--npa-r-sm);
+  background: var(--npa-surface-subtle);
+}
+
+.dbo-check-grid > label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.dbo-check-grid > label > input {
+  flex: none;
+  margin: 0;
+}
+
+.dbo-check-grid > label > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .dbo-tile-grid,
+  .dbo-two-col,
+  .dbo-sql-layout--with-schema {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 782px) {
+  .dbo-admin .np-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dbo-admin .np-settings__row {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .dbo-admin .np-settings__label {
+    padding: var(--npa-sp-2) 0 0;
+  }
+
+  .dbo-admin .np-settings__control {
+    padding: var(--npa-sp-2) 0 var(--npa-sp-3);
+  }
+}

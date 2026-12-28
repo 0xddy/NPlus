@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>NetPress.Plugins.Dbo.Tests</RootNamespace>
+    <AssemblyName>NetPress.Plugins.Dbo.Tests</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../plugins/Dbo/NetPress.Plugins.Dbo.csproj" />
+    <Reference Include="NetPress.Sdk">
+      <HintPath>$(NetPressRuntimeDir)/NetPress.Sdk.dll</HintPath>
+    </Reference>
+    <Reference Include="NetPress.Sdk.Data">
+      <HintPath>$(NetPressRuntimeDir)/NetPress.Sdk.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>$(NetPressRuntimeDir)/Microsoft.Data.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data">
+      <HintPath>$(NetPressRuntimeDir)/MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql">
+      <HintPath>$(NetPressRuntimeDir)/Npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="NuGet.Versioning">
+      <HintPath>$(NetPressRuntimeDir)/NuGet.Versioning.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
