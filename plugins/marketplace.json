@@ -21,7 +21,7 @@
         "plugins/LoginGuard/"
       ],
       "channel": "marketplace",
-      "featured": true,
+      "featured": false,
       "version": "1.1.8",
       "category": "security",
       "icon": "plugins/marketplace-icons/netpress.login-guard.png",
@@ -45,7 +45,7 @@
         "plugins/CloudMedia/"
       ],
       "channel": "marketplace",
-      "featured": true,
+      "featured": false,
       "version": "1.0.0",
       "category": "media",
       "icon": "plugins/marketplace-icons/netpress.cloud-media.png",
