@@ -24,6 +24,7 @@
       "featured": true,
       "version": "1.1.8",
       "category": "security",
+      "icon": "plugins/marketplace-icons/netpress.login-guard.png",
       "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/LoginGuard",
       "tags": [
         "login",
@@ -47,6 +48,7 @@
       "featured": true,
       "version": "1.0.0",
       "category": "media",
+      "icon": "plugins/marketplace-icons/netpress.cloud-media.png",
       "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/CloudMedia",
       "tags": [
         "s3",
@@ -72,6 +74,7 @@
       "featured": true,
       "version": "1.0.0",
       "category": "developer",
+      "icon": "plugins/marketplace-icons/netpress.dbo.png",
       "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/Dbo",
       "tags": [
         "database",

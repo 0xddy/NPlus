@@ -1221,6 +1221,8 @@ def wait_for_pages_and_verify(
     dispatched_at_epoch: float,
     expected_items: Sequence[Dict[str, Any]],
     timeout_sec: int,
+    expected_generation: Optional[str] = None,
+    expected_icon_ids: Sequence[str] = (),
 ) -> None:
     deadline = time.time() + timeout_sec
     print(f"等待 {repo_slug} 的 deploy-pages.yml 完成并校验线上索引（超时 {timeout_sec}s）...", flush=True)
@@ -1262,6 +1264,9 @@ def wait_for_pages_and_verify(
     while time.time() < deadline:
         try:
             index_doc = fetch_json_public(f"{base}/index.json?ts={int(time.time())}")
+            if expected_generation and index_doc.get("generation") != expected_generation:
+                time.sleep(4)
+                continue
             by_id = {pkg["id"]: pkg for pkg in index_doc.get("packages", [])}
             all_ok = True
             for item in expected_items:
@@ -1283,6 +1288,20 @@ def wait_for_pages_and_verify(
                 if hashlib.sha256(detail_bytes).hexdigest() != pkg.get("detailSha256"):
                     all_ok = False
                     break
+            if all_ok:
+                for icon_pid in expected_icon_ids:
+                    pkg = by_id.get(icon_pid)
+                    icon_rel = pkg.get("iconUrl") if pkg else None
+                    if not icon_rel:
+                        all_ok = False
+                        break
+                    icon_url = f"{base}/{icon_rel}?ts={int(time.time())}"
+                    req = urllib.request.Request(icon_url, headers={"Cache-Control": "no-cache", "User-Agent": "NPlus-Marketplace-Tool/1.0"})
+                    with urllib.request.urlopen(req, timeout=20) as resp:
+                        icon_bytes = resp.read()
+                    if len(icon_bytes) < 24 or icon_bytes[:8] != b"\x89PNG\r\n\x1a\n":
+                        all_ok = False
+                        break
             if all_ok:
                 print(f"线上索引校验通过：共 {len(index_doc.get('packages', []))} 个插件，generation={index_doc.get('generation')}")
                 return
@@ -1559,7 +1578,16 @@ def cmd_publish(args: argparse.Namespace) -> int:
                 )
                 print(f"已触发 deploy-pages.yml（generation={gen}）")
                 if args.wait_pages and online:
-                    wait_for_pages_and_verify(repo_slug, marketplace_base_url, token, dispatched_at, [], args.wait_timeout)
+                    wait_for_pages_and_verify(
+                        repo_slug,
+                        marketplace_base_url,
+                        token,
+                        dispatched_at,
+                        [],
+                        args.wait_timeout,
+                        expected_generation=gen,
+                        expected_icon_ids=[p["id"] for p in catalog_doc["plugins"] if p.get("icon")],
+                    )
             else:
                 print("所有目标版本与目录元数据均为最新，无需发布。")
             return 0
@@ -1706,6 +1734,8 @@ def cmd_publish(args: argparse.Namespace) -> int:
                 dispatched_at,
                 manifest_doc["items"],
                 args.wait_timeout,
+                expected_generation=gen,
+                expected_icon_ids=[p["id"] for p in catalog_doc["plugins"] if p.get("icon")],
             )
 
     print("上架/更新流程完成。")
