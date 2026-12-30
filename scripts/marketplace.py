@@ -1164,6 +1164,14 @@ def make_release_tag(plugins: Sequence[Dict[str, Any]], existing_tags: Set[str],
     return f"{prefix}{seq}"
 
 
+def canonical_release_download_url(repo_slug: str, tag: str, filename: str) -> str:
+    return f"https://github.com/{repo_slug}/releases/download/{tag}/{urllib.parse.quote(filename)}"
+
+
+def is_untagged_download_url(url: Optional[str]) -> bool:
+    return "/releases/download/untagged-" in (url or "")
+
+
 def build_release_manifest(
     repo_slug: str,
     tag: str,
@@ -1179,7 +1187,9 @@ def build_release_manifest(
         pkg_path, audited = packed[pid]
         filename = pkg_path.name
         asset_info = (assets_by_name or {}).get(filename) or {}
-        download_url = asset_info.get("browser_download_url") or f"https://github.com/{repo_slug}/releases/download/{tag}/{filename}"
+        # Draft Release 阶段 GitHub API 返回的 browser_download_url 含临时 untagged-<hash>，
+        # Release 转正式发布后该地址立即失效（HTTP 404）；仅复用真实 assetId，下载地址必须按正式 tag 拼接。
+        download_url = canonical_release_download_url(repo_slug, tag, filename)
         notes_path = plugin_dir_of(p) / "CHANGELOG.md"
         release_notes = notes_path.read_text(encoding="utf-8")[:16384] if notes_path.is_file() else ""
 
@@ -1278,7 +1288,12 @@ def wait_for_pages_and_verify(
                     all_ok = False
                     break
                 ver_entry = next((v for v in pkg.get("versions", []) if v.get("version") == ver), None)
-                if not ver_entry or ver_entry.get("sha256") != sha:
+                if (
+                    not ver_entry
+                    or ver_entry.get("sha256") != sha
+                    or ver_entry.get("downloadUrl") != item["downloadUrl"]
+                    or is_untagged_download_url(ver_entry.get("downloadUrl"))
+                ):
                     all_ok = False
                     break
                 detail_url = f"{base}/{pkg['detailUrl']}?ts={int(time.time())}"
@@ -1286,6 +1301,15 @@ def wait_for_pages_and_verify(
                 with urllib.request.urlopen(req, timeout=20) as resp:
                     detail_bytes = resp.read()
                 if hashlib.sha256(detail_bytes).hexdigest() != pkg.get("detailSha256"):
+                    all_ok = False
+                    break
+                detail_doc = json.loads(detail_bytes.decode("utf-8"))
+                detail_ver = next((v for v in detail_doc.get("versions", []) if v.get("version") == ver), None)
+                if (
+                    not detail_ver
+                    or detail_ver.get("downloadUrl") != item["downloadUrl"]
+                    or is_untagged_download_url(detail_ver.get("downloadUrl"))
+                ):
                     all_ok = False
                     break
             if all_ok:
@@ -1351,7 +1375,12 @@ def cmd_status(args: argparse.Namespace) -> int:
             baseline_ver = latest_rel["version"] if latest_rel else None
 
             if exact_rel is not None:
-                if exact_rel.get("inputFingerprint") and head_fp and exact_rel["inputFingerprint"] != head_fp:
+                if is_untagged_download_url(exact_rel.get("downloadUrl")) or is_untagged_download_url(
+                    (exact_page or {}).get("downloadUrl")
+                ):
+                    status = "BROKEN_DOWNLOAD_URL"
+                    note = f"线上 downloadUrl 含失效 Draft 路径 untagged-*（{exact_rel['tag']}），下载将 404"
+                elif exact_rel.get("inputFingerprint") and head_fp and exact_rel["inputFingerprint"] != head_fp:
                     status = "NEEDS_BUMP" if exact_page is not None else "DRIFT_OR_REGRESSION"
                     note = f"相对线上 {desired_ver} 输入指纹已变化，建议升至 {suggest_next_version(desired_ver)}"
                 elif exact_page is not None and exact_page.get("sha256") == exact_rel.get("sha256"):
@@ -1702,6 +1731,17 @@ def cmd_publish(args: argparse.Namespace) -> int:
             except Exception:
                 pass
             raise
+
+        published_assets = {
+            a["name"]: a for a in (published_rel.get("assets") or []) if isinstance(a, dict) and a.get("name")
+        }
+        for item in manifest_doc["items"]:
+            actual_url = (published_assets.get(item["filename"]) or {}).get("browser_download_url")
+            if actual_url and actual_url != item["downloadUrl"]:
+                raise RuntimeError(
+                    f"发布后资产下载地址与 release-manifest.json 不一致：{item['filename']} "
+                    f"manifest={item['downloadUrl']} actual={actual_url}"
+                )
 
     # 6. 同步扩展市场目录 catalog/extra/nplus.json 与可选图标
     catalog_doc, exported_icons = build_extra_catalog(data)
